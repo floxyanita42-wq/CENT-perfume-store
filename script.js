@@ -265,16 +265,16 @@ function checkoutViaWhatsApp() {
 
     const businessNumber = "2349030969958"; // WhatsApp number, international format, no + or spaces
 
-    let message = "Hello CENT perfume store, I'd like to place an order:%0A%0A";
+    let message = "Hello CENT, I'd like to place an order:\n\n";
 
     cart.forEach((item, index) => {
-        message += `${index + 1}. ${item.name} - NGN ${item.price.toLocaleString()}%0A`;
+        message += `${index + 1}. ${item.name} - NGN ${item.price.toLocaleString()}\n`;
     });
 
     const total = cart.reduce((sum, item) => sum + item.price, 0);
-    message += `%0ATotal: NGN ${total.toLocaleString()}%0A%0AMy name:%0AMy delivery address:%0A`;
+    message += `\nTotal: NGN ${total.toLocaleString()}\n\nMy name:\nMy delivery address:\n`;
 
-    const whatsappUrl = `https://wa.me/${businessNumber}?text=${message}`;
+    const whatsappUrl = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
 }
 
